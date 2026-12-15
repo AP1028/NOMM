@@ -34,6 +34,41 @@ Download the appropriate file for your platform from the [Latest Release](https:
 
 To work NOMM retrieves a manifest from [NOMNOM](https://github.com/KopterBuzz/NOMNOM) to get the list of mods. To add your own mods go there.
 
+## Nix
+
+The repository is a Nix flake. To use it on NixOS, add it as a flake input:
+
+```nix
+{
+  inputs.nomm = {
+    url = "github:AP1028/NOMM";
+    inputs.nixpkgs.follows = "nixpkgs";
+  };
+}
+```
+
+Import the module and enable the program:
+
+```nix
+{
+  programs.nomm.enable = true;
+}
+```
+
+This installs `nomm` together with its desktop entry and the
+`.nommpack`/`.nomm.json` file association. The package can be overridden with
+`programs.nomm.package`, exposed through `inputs.nomm.overlays.default` as
+`pkgs.nomm`, or consumed standalone:
+
+```shell
+nix run github:AP1028/NOMM
+```
+
+The package builds NOMM from source with Gradle. `nix/deps.json` is a Nixpkgs
+Gradle dependency lockfile; regenerate it after dependency changes with the
+`mitmCache.updateScript` of `nix/package.nix` (see the Nixpkgs manual's Gradle
+section).
+
 ## Credits
 - [RaylaValdez](https://github.com/RaylaValdez): `Server List Backend and NOSMR`
 - Shumatsu: `App Icon`
